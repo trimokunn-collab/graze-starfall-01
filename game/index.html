@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRAZE // STARFALL</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="game" width="960" height="720" aria-label="GRAZE STARFALL: a vertical arena shooter. Move with the mouse or arrow keys, graze enemy bullets to raise your score multiplier."></canvas>
+
+  <div id="hud" aria-hidden="true">
+    <div id="hud-left">
+      <div id="lives" title="Ships remaining"></div>
+      <div id="graze-count">GRAZE 0</div>
+    </div>
+    <div id="hud-center">
+      <div id="score-label">SCORE</div>
+      <div id="score">0</div>
+      <div id="multiplier">×1.0</div>
+    </div>
+    <div id="hud-right">
+      <div id="wave-label">WAVE</div>
+      <div id="wave">1</div>
+      <div id="best">BEST 0</div>
+    </div>
+  </div>
+
+  <div id="banner" aria-hidden="true"></div>
+  <div id="flash" aria-hidden="true"></div>
+
+  <section id="title-screen" class="overlay">
+    <h1>GRAZE<span>//</span>STARFALL</h1>
+    <p class="tagline">Skim the bullet storm. Risk pays.</p>
+    <p class="how">
+      <strong>Move</strong> mouse or WASD / arrow keys &nbsp;·&nbsp; your cannons fire on their own.<br>
+      <strong>Graze</strong> enemy bullets — pass within a hair of them — to raise your multiplier up to ×8.<br>
+      One hit costs a ship and resets the multiplier. Extra ship every 25,000 points.
+    </p>
+    <p class="start-hint">CLICK OR PRESS ENTER TO LAUNCH</p>
+    <p class="keys">P pause &nbsp;·&nbsp; M mute &nbsp;·&nbsp; R restart</p>
+  </section>
+
+  <section id="gameover-screen" class="overlay hidden">
+    <h2>GAME OVER</h2>
+    <p class="final-label">FINAL SCORE</p>
+    <p id="final-score">0</p>
+    <p id="final-stats"></p>
+    <p class="start-hint">PRESS R OR CLICK TO FLY AGAIN</p>
+  </section>
+
+  <section id="pause-screen" class="overlay hidden">
+    <h2>PAUSED</h2>
+    <p class="start-hint">PRESS P TO RESUME</p>
+  </section>
+
+  <div id="crt" aria-hidden="true"></div>
+</main>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+/* GRAZE // STARFALL — stage, HUD and overlays. Neon-on-navy, monospace HUD. */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #04060f;
+  overflow: hidden;
+  font-family: "Courier New", ui-monospace, monospace;
+  color: #d9f6ff;
+}
+
+#stage {
+  position: relative;
+  width: min(100vw, calc(100vh * 4 / 3));
+  height: min(100vh, calc(100vw * 3 / 4));
+  margin: 0 auto;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #070b1d;
+  box-shadow: 0 0 60px rgba(0, 229, 255, 0.15), 0 0 140px rgba(255, 0, 170, 0.08);
+}
+
+#game {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: none;
+}
+
+/* ---- HUD ---- */
+#hud {
+  position: absolute;
+  inset: 0 0 auto 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 10px 16px 0;
+  pointer-events: none;
+  text-shadow: 0 0 6px rgba(0, 229, 255, 0.8), 0 2px 2px rgba(0, 0, 0, 0.9);
+  z-index: 3;
+}
+
+#hud-left, #hud-right { width: 180px; }
+#hud-right { text-align: right; }
+#hud-center { text-align: center; }
+
+#lives { display: flex; gap: 6px; min-height: 18px; }
+.life-icon {
+  width: 16px; height: 18px;
+  background: #37f4ff;
+  clip-path: polygon(50% 0, 100% 100%, 50% 76%, 0 100%);
+  filter: drop-shadow(0 0 4px rgba(55, 244, 255, 0.9));
+}
+
+#graze-count { margin-top: 6px; font-size: 13px; letter-spacing: 2px; color: #ffd75e; }
+#score-label, #wave-label { font-size: 12px; letter-spacing: 4px; color: #8fd8ff; }
+#score { font-size: 34px; font-weight: bold; line-height: 1; color: #ffffff; }
+#multiplier {
+  font-size: 24px; font-weight: bold; color: #ffd75e;
+  text-shadow: 0 0 10px rgba(255, 183, 0, 0.9), 0 2px 2px rgba(0, 0, 0, 0.9);
+}
+#wave { font-size: 34px; font-weight: bold; line-height: 1; color: #ffffff; }
+#best { margin-top: 6px; font-size: 13px; letter-spacing: 2px; color: #8fd8ff; }
+
+/* ---- wave banner + hit flash ---- */
+#banner {
+  position: absolute;
+  left: 0; right: 0; top: 38%;
+  text-align: center;
+  font-size: 52px; font-weight: bold; letter-spacing: 10px;
+  color: #ffffff;
+  text-shadow: 0 0 18px rgba(0, 229, 255, 0.95), 0 0 46px rgba(255, 0, 170, 0.6);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+#flash {
+  position: absolute;
+  left: 0; right: 0; top: 44%;
+  text-align: center;
+  font-size: 30px; font-weight: bold; letter-spacing: 6px;
+  color: #ff5470;
+  text-shadow: 0 0 14px rgba(255, 60, 100, 0.95);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* ---- overlays ---- */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: rgba(4, 6, 18, 0.72);
+  z-index: 5;
+  padding: 24px;
+}
+.overlay.hidden { display: none; }
+
+.overlay h1 {
+  margin: 0;
+  font-size: 64px;
+  letter-spacing: 6px;
+  color: #37f4ff;
+  text-shadow: 0 0 22px rgba(55, 244, 255, 0.85), 0 0 60px rgba(55, 244, 255, 0.4);
+}
+.overlay h1 span { color: #ff2ea6; text-shadow: 0 0 22px rgba(255, 46, 166, 0.85); }
+.overlay h2 {
+  margin: 0 0 10px;
+  font-size: 54px;
+  letter-spacing: 8px;
+  color: #ff5470;
+  text-shadow: 0 0 22px rgba(255, 84, 112, 0.85);
+}
+#pause-screen h2 { color: #37f4ff; text-shadow: 0 0 22px rgba(55, 244, 255, 0.85); }
+
+.tagline { font-size: 20px; color: #ffd75e; letter-spacing: 2px; margin: 10px 0 22px; }
+.how { font-size: 16px; line-height: 1.7; color: #d9f6ff; max-width: 640px; }
+.how strong { color: #37f4ff; }
+.start-hint {
+  margin-top: 26px;
+  font-size: 20px; font-weight: bold; letter-spacing: 3px;
+  color: #ffffff;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+.keys { font-size: 13px; color: #8fd8ff; letter-spacing: 2px; }
+
+.final-label { font-size: 14px; letter-spacing: 5px; color: #8fd8ff; margin: 6px 0 0; }
+#final-score {
+  font-size: 72px; font-weight: bold; margin: 4px 0;
+  color: #ffd75e;
+  text-shadow: 0 0 24px rgba(255, 183, 0, 0.9);
+}
+#final-stats { font-size: 16px; color: #d9f6ff; line-height: 1.8; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* ---- CRT vignette + scanlines ---- */
+#crt {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.10) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 5, 0.55) 100%);
+}
